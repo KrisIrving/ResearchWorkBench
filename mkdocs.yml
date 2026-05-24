@@ -1,0 +1,71 @@
+site_name: 个人科研工作台
+site_description: 用于记录科研工具、仿真项目、后处理流程、报错排查和每日工作日志的个人知识库
+site_language: zh
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - 首页: index.md
+  - 每日记录:
+      - daily/index.md
+      - 每日记录模板: daily/template.md
+  - 项目管理:
+      - projects/index.md
+      - OpenFOAM 闸门流固热耦合 / overset 模拟: projects/openfoam-gate-fsi.md
+      - LaserbeamFoam / LPBF 熔池模拟: projects/laserbeamfoam-lpbf.md
+      - PRISMS-PF 相场模拟学习: projects/prisms-pf.md
+      - Sn-Ti 液态金属体系研究: projects/sn-ti-liquid-metal.md
+      - 液态金属辅助增材制造基板升降装置专利: projects/patent-lm-am-device.md
+  - 工具知识库:
+      - tools/index.md
+      - 工具模板: tools/template.md
+      - OpenFOAM: tools/openfoam.md
+      - ParaView: tools/paraview.md
+      - ImageMagick: tools/imagemagick.md
+      - GitHub: tools/github.md
+  - 后处理流程:
+      - postprocessing/index.md
+      - 后处理模板: postprocessing/template.md
+      - ParaView 处理 OpenFOAM 结果: postprocessing/paraview-openfoam.md
+      - PNG 序列转 GIF: postprocessing/png-to-gif.md
+  - 报错库:
+      - errors/index.md
+      - 报错模板: errors/template.md
+      - OpenFOAM 常见报错: errors/openfoam-errors.md
+  - 仿真记录:
+      - simulations/index.md
+      - 仿真记录模板: simulations/template.md
+  - 周报月报:
+      - summaries/index.md
+      - 周报模板: summaries/weekly-template.md
+      - 月报模板: summaries/monthly-template.md
