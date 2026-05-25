@@ -1,18 +1,37 @@
 site_name: 个人科研工作台
-site_description: 用于记录科研工具、仿真项目、后处理流程、报错排查和每日工作日志的个人知识库
-site_language: zh
+site_description: 面向博士科研过程的个人知识库、项目管理与仿真记录系统
+site_url: https://krisirving.github.io/ResearchWorkBench/
+repo_url: https://github.com/KrisIrving/ResearchWorkBench
+repo_name: KrisIrving/ResearchWorkBench
 
 theme:
   name: material
   language: zh
   features:
-    - navigation.tabs
     - navigation.sections
+    - navigation.expand
     - navigation.indexes
     - navigation.top
+    - toc.follow
     - search.suggest
     - search.highlight
+    - search.share
     - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: 切换到暗色模式
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到浅色模式
 
 plugins:
   - search:
@@ -22,50 +41,63 @@ plugins:
 
 markdown_extensions:
   - admonition
+  - attr_list
+  - md_in_html
   - tables
+  - footnotes
+  - def_list
   - toc:
       permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
   - pymdownx.highlight:
       anchor_linenums: true
-  - pymdownx.superfences
+  - pymdownx.inlinehilite
   - pymdownx.tasklist:
       custom_checkbox: true
-  - pymdownx.details
   - pymdownx.tabbed:
       alternate_style: true
+  - pymdownx.emoji
+
+extra_css:
+  - stylesheets/extra.css
 
 nav:
   - 首页: index.md
+  - 使用指南:
+      - 内容更新指南: guide/update-content.md
+      - 部署指南: deploy.md
   - 每日记录:
-      - daily/index.md
+      - 总览: daily/index.md
       - 每日记录模板: daily/template.md
-  - 项目管理:
-      - projects/index.md
-      - OpenFOAM 闸门流固热耦合 / overset 模拟: projects/openfoam-gate-fsi.md
-      - LaserbeamFoam / LPBF 熔池模拟: projects/laserbeamfoam-lpbf.md
-      - PRISMS-PF 相场模拟学习: projects/prisms-pf.md
-      - Sn-Ti 液态金属体系研究: projects/sn-ti-liquid-metal.md
-      - 液态金属辅助增材制造基板升降装置专利: projects/patent-lm-am-device.md
+  - 科研项目:
+      - 项目总览: projects/index.md
+      - OpenFOAM 闸门模拟: projects/openfoam-gate-fsi.md
+      - LaserbeamFoam / LPBF: projects/laserbeamfoam-lpbf.md
+      - PRISMS-PF: projects/prisms-pf.md
+      - Sn-Ti 液态金属: projects/sn-ti-liquid-metal.md
+      - 专利项目: projects/patent-lm-am-device.md
   - 工具知识库:
-      - tools/index.md
+      - 工具库总览: tools/index.md
       - 工具模板: tools/template.md
       - OpenFOAM: tools/openfoam.md
       - ParaView: tools/paraview.md
       - ImageMagick: tools/imagemagick.md
       - GitHub: tools/github.md
   - 后处理流程:
-      - postprocessing/index.md
+      - 后处理总览: postprocessing/index.md
       - 后处理模板: postprocessing/template.md
-      - ParaView 处理 OpenFOAM 结果: postprocessing/paraview-openfoam.md
-      - PNG 序列转 GIF: postprocessing/png-to-gif.md
-  - 报错库:
-      - errors/index.md
-      - 报错模板: errors/template.md
-      - OpenFOAM 常见报错: errors/openfoam-errors.md
+      - ParaView 处理 OpenFOAM: postprocessing/paraview-openfoam.md
+      - PNG 转 GIF: postprocessing/png-to-gif.md
   - 仿真记录:
-      - simulations/index.md
-      - 仿真记录模板: simulations/template.md
+      - 仿真记录总览: simulations/index.md
+      - 仿真模板: simulations/template.md
+  - 报错库:
+      - 报错库总览: errors/index.md
+      - 报错模板: errors/template.md
+      - OpenFOAM 报错: errors/openfoam-errors.md
   - 周报月报:
-      - summaries/index.md
+      - 总览: summaries/index.md
       - 周报模板: summaries/weekly-template.md
       - 月报模板: summaries/monthly-template.md
+  - 关于: about.md
